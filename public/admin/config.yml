@@ -80,3 +80,4 @@ collections:
             name: "serviceAreas"
             widget: "list"
             field: { label: "Area", name: "area", widget: "string" }
+          - { label: "Calendly URL", name: "calendlyUrl", widget: "string", hint: "Your Calendly scheduling link (e.g., https://calendly.com/your-name/consultation)" }
