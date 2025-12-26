@@ -3,134 +3,287 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="bg-gradient-to-b from-secondary-dark to-secondary py-20 md:py-32">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h1 class="font-serif text-4xl md:text-6xl text-primary mb-6 leading-tight">
+  <!-- Hero with parallax background -->
+  <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+    <div
+      class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
+      style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80');"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-secondary/90 z-[1]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight drop-shadow-lg animate-fade-in">
         Elevate Your Short-Term Rental
       </h1>
-      <p class="text-xl text-text-light mb-8 max-w-2xl mx-auto">
+      <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow animate-fade-in-delay">
         Professional cleaning, management, and design services that help your property stand out and earn more.
       </p>
       <a
         href="#contact"
-        class="inline-block bg-primary text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-primary-dark transition-colors"
+        class="inline-block bg-white text-primary px-8 py-4 rounded-lg text-lg font-medium hover:bg-secondary hover:scale-105 transition-all shadow-lg animate-fade-in-delay-2"
       >
         Get a Free Consultation
       </a>
     </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+      <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
   </section>
 
-  <!-- Intro -->
-  <section class="max-w-3xl mx-auto px-4 py-16 text-center">
-    <p class="text-lg text-text-light">
-      We understand that your vacation rental is more than just a property—it's your investment, your passion, and often your livelihood. That's why we treat every home as if it were our own, delivering meticulous care and attention to detail that keeps guests coming back.
-    </p>
+  <!-- Intro with side image -->
+  <section class="max-w-6xl mx-auto px-4 py-20">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="animate-on-scroll">
+        <h2 class="font-serif text-3xl md:text-4xl text-primary mb-6">Your Property Deserves the Best</h2>
+        <p class="text-lg text-text-light mb-4">
+          We understand that your vacation rental is more than just a property—it's your investment, your passion, and often your livelihood.
+        </p>
+        <p class="text-lg text-text-light">
+          That's why we treat every home as if it were our own, delivering meticulous care and attention to detail that keeps guests coming back.
+        </p>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-500">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+          alt="Elegant living room interior"
+          class="w-full h-80 object-cover"
+        />
+      </div>
+    </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="font-serif text-3xl text-primary text-center mb-12">Our Services</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+  <!-- Services with images -->
+  <section id="services" class="bg-secondary-dark py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Our Services</h2>
+      <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Comprehensive solutions tailored to your short-term rental needs</p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-      <a href="/services/cleaning" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-        <div class="text-3xl mb-4">✨</div>
-        <h3 class="font-serif text-xl text-primary mb-3">Turnover & Cleaning</h3>
-        <p class="text-text-light">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
-        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
-      </a>
+        <a href="/services/cleaning" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80"
+              alt="Professional cleaning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Turnover & Cleaning</h3>
+            <p class="text-text-light text-sm">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+          </div>
+        </a>
 
-      <a href="/services/management" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-        <div class="text-3xl mb-4">🏠</div>
-        <h3 class="font-serif text-xl text-primary mb-3">Property Management</h3>
-        <p class="text-text-light">Full-service management including guest communication, pricing optimization, and maintenance coordination.</p>
-        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
-      </a>
+        <a href="/services/management" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80"
+              alt="Property management"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Property Management</h3>
+            <p class="text-text-light text-sm">Full-service management including guest communication, pricing, and maintenance.</p>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+          </div>
+        </a>
 
-      <a href="/services/design" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-        <div class="text-3xl mb-4">🎨</div>
-        <h3 class="font-serif text-xl text-primary mb-3">Interior Design</h3>
-        <p class="text-text-light">Transform your space into a memorable retreat that photographs beautifully and earns 5-star reviews.</p>
-        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
-      </a>
+        <a href="/services/design" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80"
+              alt="Interior design"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Interior Design</h3>
+            <p class="text-text-light text-sm">Transform your space into a memorable retreat that photographs beautifully.</p>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+          </div>
+        </a>
 
-      <a href="/services/consulting" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-        <div class="text-3xl mb-4">📈</div>
-        <h3 class="font-serif text-xl text-primary mb-3">Consulting</h3>
-        <p class="text-text-light">Launch strategy, listing optimization, and marketing guidance to maximize your rental income.</p>
-        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
-      </a>
+        <a href="/services/consulting" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80"
+              alt="Business consulting"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Consulting</h3>
+            <p class="text-text-light text-sm">Launch strategy, listing optimization, and marketing guidance.</p>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+          </div>
+        </a>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax divider -->
+  <section class="relative h-[40vh] flex items-center justify-center overflow-hidden">
+    <div
+      class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
+      style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80');"
+    ></div>
+    <div class="absolute inset-0 bg-primary/60 z-[1]"></div>
+    <div class="relative z-10 text-center px-4">
+      <p class="font-serif text-3xl md:text-4xl text-white max-w-3xl mx-auto leading-relaxed">
+        "Every property tells a story. We help you write a bestseller."
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured Properties / Gallery -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Properties We've Transformed</h2>
+      <p class="text-text-light text-center mb-12">See the difference professional care makes</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" alt="Modern apartment" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Luxury bedroom" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80" alt="Cozy cabin" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80" alt="Beach house kitchen" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Testimonials -->
-  <section id="testimonials" class="bg-secondary-dark py-16">
+  <section id="testimonials" class="bg-secondary-dark py-20">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-serif text-3xl text-primary text-center mb-12">What Our Clients Say</h2>
+      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">What Our Clients Say</h2>
+      <p class="text-text-light text-center mb-12">Join dozens of satisfied property owners</p>
       <div class="grid md:grid-cols-3 gap-6">
 
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-          <div class="text-accent mb-3">★★★★★</div>
-          <blockquote class="font-serif italic text-text mb-4">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
+            <div>
+              <div class="font-medium text-text">Sarah M.</div>
+              <div class="text-sm text-text-light">Bainbridge Island</div>
+            </div>
+          </div>
+          <div class="text-accent mb-3 text-lg">★★★★★</div>
+          <blockquote class="text-text-light">
             "Since hiring Promise Property, our booking rate has increased 40% and we've maintained a perfect 5-star rating. They truly care about every detail."
           </blockquote>
-          <div class="text-text-light">
-            <span class="font-medium text-text">Sarah M.</span>
-            <span> · Airbnb Host, Bainbridge Island</span>
-          </div>
         </div>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-          <div class="text-accent mb-3">★★★★★</div>
-          <blockquote class="font-serif italic text-text mb-4">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Michael" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
+            <div>
+              <div class="font-medium text-text">Michael T.</div>
+              <div class="text-sm text-text-light">Poulsbo</div>
+            </div>
+          </div>
+          <div class="text-accent mb-3 text-lg">★★★★★</div>
+          <blockquote class="text-text-light">
             "The interior design consultation transformed our cabin from dated to destination-worthy. ROI paid for itself in the first month."
           </blockquote>
-          <div class="text-text-light">
-            <span class="font-medium text-text">Michael & Lisa T.</span>
-            <span> · VRBO Owners, Poulsbo</span>
-          </div>
         </div>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-          <div class="text-accent mb-3">★★★★★</div>
-          <blockquote class="font-serif italic text-text mb-4">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Jennifer" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
+            <div>
+              <div class="font-medium text-text">Jennifer K.</div>
+              <div class="text-sm text-text-light">Seattle</div>
+            </div>
+          </div>
+          <div class="text-accent mb-3 text-lg">★★★★★</div>
+          <blockquote class="text-text-light">
             "I was overwhelmed trying to manage turnovers myself. Now I have peace of mind knowing every guest arrives to a spotless home."
           </blockquote>
-          <div class="text-text-light">
-            <span class="font-medium text-text">Jennifer K.</span>
-            <span> · Property Owner, Seattle</span>
-          </div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- CTA / Contact -->
-  <section id="contact" class="max-w-4xl mx-auto px-4 py-16 text-center">
-    <h2 class="font-serif text-3xl text-primary mb-6">Ready to Get Started?</h2>
-    <p class="text-text-light mb-8">Let's discuss how we can help elevate your short-term rental.</p>
+  <!-- CTA / Contact with parallax -->
+  <section id="contact" class="relative py-24 overflow-hidden">
+    <div
+      class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
+      style="background-image: url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1920&q=80');"
+    ></div>
+    <div class="absolute inset-0 bg-primary/85 z-[1]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">Ready to Get Started?</h2>
+      <p class="text-white/80 mb-8 text-lg">Let's discuss how we can help elevate your short-term rental.</p>
 
-    <div class="bg-white p-8 rounded-xl shadow-sm border border-primary/10 max-w-xl mx-auto">
-      <form name="contact" method="POST" data-netlify="true" class="space-y-4 text-left">
-        <input type="hidden" name="form-name" value="contact" />
-        <div>
-          <label for="name" class="block text-sm font-medium mb-1">Name</label>
-          <input type="text" id="name" name="name" required class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-        </div>
-        <div>
-          <label for="email" class="block text-sm font-medium mb-1">Email</label>
-          <input type="email" id="email" name="email" required class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-        </div>
-        <div>
-          <label for="message" class="block text-sm font-medium mb-1">How can we help?</label>
-          <textarea id="message" name="message" rows="3" class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none"></textarea>
-        </div>
-        <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors">
-          Send Message
-        </button>
-      </form>
+      <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-xl mx-auto">
+        <form name="contact" method="POST" data-netlify="true" class="space-y-4 text-left">
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-sm font-medium mb-1">Name</label>
+              <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
+            </div>
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium mb-1">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium mb-1">How can we help?</label>
+            <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary text-white px-6 py-4 rounded-lg font-medium hover:bg-primary-dark hover:scale-[1.02] transition-all">
+            Send Message
+          </button>
+        </form>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-delay {
+    opacity: 0;
+    animation: fade-in 0.8s ease-out 0.2s forwards;
+  }
+
+  .animate-fade-in-delay-2 {
+    opacity: 0;
+    animation: fade-in 0.8s ease-out 0.4s forwards;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Parallax fix for mobile */
+  @media (max-width: 768px) {
+    .bg-fixed {
+      background-attachment: scroll;
+    }
+  }
+</style>

@@ -3,67 +3,135 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About" description="Learn about Promise Property Services and our commitment to excellence in short-term rental management.">
-  <section class="bg-gradient-to-b from-secondary-dark to-secondary py-16">
-    <div class="max-w-4xl mx-auto px-4">
-      <h1 class="font-serif text-4xl md:text-5xl text-primary mb-6">About Promise Property</h1>
-      <p class="text-xl text-text-light">
+  <!-- Hero -->
+  <section class="relative h-[50vh] flex items-center justify-center">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1920&q=80"
+        alt="Beautiful Pacific Northwest home"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-primary/60 to-primary/80"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl text-white mb-4 drop-shadow-lg">About Promise Property</h1>
+      <p class="text-xl text-white/90 drop-shadow">
         Dedicated to helping property owners succeed in the short-term rental market.
       </p>
     </div>
   </section>
 
-  <article class="max-w-4xl mx-auto px-4 py-16">
-    <div class="prose prose-lg max-w-none">
-      <h2 class="font-serif text-2xl text-primary mb-4">Our Story</h2>
-      <p class="text-text-light mb-6">
-        Promise Property was founded with a simple belief: every short-term rental deserves the same care and attention as a luxury hotel. After years of managing our own vacation properties in the Pacific Northwest, we understood the challenges hosts face—from last-minute turnovers to maintaining consistent 5-star reviews.
-      </p>
-      <p class="text-text-light mb-8">
-        What started as helping a few neighbors quickly grew into a full-service property management company. Today, we're proud to serve dozens of property owners across the greater Seattle area, from cozy urban apartments to waterfront retreats on Bainbridge Island.
-      </p>
-
-      <h2 class="font-serif text-2xl text-primary mb-4">Our Approach</h2>
-      <p class="text-text-light mb-6">
-        We believe that exceptional hospitality starts long before guests arrive. It's in the crisp linens, the thoughtful touches, the spotless surfaces that make people feel truly welcome. Our team treats every property as if it were our own home—because your success is our success.
-      </p>
-
-      <div class="bg-secondary-dark p-8 rounded-xl my-8">
-        <h3 class="font-serif text-xl text-primary mb-4">What Sets Us Apart</h3>
-        <ul class="space-y-3 text-text-light">
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span>
-            <span><strong>Local expertise:</strong> We know the Seattle market inside and out</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span>
-            <span><strong>Reliable team:</strong> Background-checked, trained professionals</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span>
-            <span><strong>Responsive communication:</strong> Same-day response, always</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span>
-            <span><strong>Attention to detail:</strong> Hotel-quality standards, every time</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="text-accent">✓</span>
-            <span><strong>Flexible service:</strong> From turnover cleaning to full management</span>
-          </li>
-        </ul>
+  <article class="max-w-6xl mx-auto px-4 py-16">
+    <!-- Story section with image -->
+    <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+      <div>
+        <h2 class="font-serif text-3xl text-primary mb-6">Our Story</h2>
+        <p class="text-text-light mb-4">
+          Promise Property was founded with a simple belief: every short-term rental deserves the same care and attention as a luxury hotel. After years of managing our own vacation properties in the Pacific Northwest, we understood the challenges hosts face—from last-minute turnovers to maintaining consistent 5-star reviews.
+        </p>
+        <p class="text-text-light">
+          What started as helping a few neighbors quickly grew into a full-service property management company. Today, we're proud to serve dozens of property owners across the greater Seattle area, from cozy urban apartments to waterfront retreats on Bainbridge Island.
+        </p>
       </div>
-
-      <p class="text-text-light">
-        Whether you're a first-time host or a seasoned property investor, we're here to help you achieve your goals. Let's talk about how we can work together.
-      </p>
+      <div class="rounded-2xl overflow-hidden shadow-xl">
+        <img
+          src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80"
+          alt="Charming vacation rental"
+          class="w-full h-80 object-cover"
+        />
+      </div>
     </div>
 
-    <div class="mt-12 text-center">
+    <!-- Approach section with image -->
+    <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+      <div class="order-2 md:order-1 rounded-2xl overflow-hidden shadow-xl">
+        <img
+          src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80"
+          alt="Beautifully designed interior"
+          class="w-full h-80 object-cover"
+        />
+      </div>
+      <div class="order-1 md:order-2">
+        <h2 class="font-serif text-3xl text-primary mb-6">Our Approach</h2>
+        <p class="text-text-light mb-4">
+          We believe that exceptional hospitality starts long before guests arrive. It's in the crisp linens, the thoughtful touches, the spotless surfaces that make people feel truly welcome.
+        </p>
+        <p class="text-text-light">
+          Our team treats every property as if it were our own home—because your success is our success.
+        </p>
+      </div>
+    </div>
+
+    <!-- What sets us apart -->
+    <div class="bg-secondary-dark p-8 md:p-12 rounded-2xl">
+      <h2 class="font-serif text-2xl text-primary mb-8 text-center">What Sets Us Apart</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">📍</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">Local Expertise</h3>
+            <p class="text-text-light text-sm">We know the Seattle market inside and out</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">👥</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">Reliable Team</h3>
+            <p class="text-text-light text-sm">Background-checked, trained professionals</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">💬</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">Responsive Communication</h3>
+            <p class="text-text-light text-sm">Same-day response, always</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">✨</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">Attention to Detail</h3>
+            <p class="text-text-light text-sm">Hotel-quality standards, every time</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">🔧</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">Flexible Service</h3>
+            <p class="text-text-light text-sm">From turnover cleaning to full management</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">🤝</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-text mb-1">True Partnership</h3>
+            <p class="text-text-light text-sm">Your success is our success</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 text-center">
+      <p class="text-lg text-text-light mb-8">
+        Whether you're a first-time host or a seasoned property investor, we're here to help you achieve your goals.
+      </p>
       <a
         href="/#contact"
         class="inline-block bg-primary text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-primary-dark transition-colors"
       >
-        Get in Touch
+        Let's Work Together
       </a>
     </div>
   </article>
