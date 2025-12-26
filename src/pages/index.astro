@@ -1,195 +1,136 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Promise Property Services | Short-Term Rental Management</title>
-  </head>
-  <body class="min-h-screen">
-    <!-- Header -->
-    <header class="bg-secondary-dark border-b border-primary/10">
-      <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        <a href="/" class="font-serif text-2xl text-primary font-semibold">
-          Promise Property
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="/" class="text-text hover:text-primary transition-colors">Home</a>
-          <a href="#services" class="text-text hover:text-primary transition-colors">Services</a>
-          <a href="#testimonials" class="text-text hover:text-primary transition-colors">Testimonials</a>
-          <a href="#contact" class="text-text hover:text-primary transition-colors">Contact</a>
-        </div>
-        <a
-          href="#contact"
-          class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium"
-        >
-          Free Consultation
-        </a>
-      </nav>
-    </header>
-
-    <!-- Hero -->
-    <section class="bg-gradient-to-b from-secondary-dark to-secondary py-20 md:py-32">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <h1 class="font-serif text-4xl md:text-6xl text-primary mb-6 leading-tight">
-          Elevate Your Short-Term Rental
-        </h1>
-        <p class="text-xl text-text-light mb-8 max-w-2xl mx-auto">
-          Professional cleaning, management, and design services that help your property stand out and earn more.
-        </p>
-        <a
-          href="#contact"
-          class="inline-block bg-primary text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-primary-dark transition-colors"
-        >
-          Get a Free Consultation
-        </a>
-      </div>
-    </section>
-
-    <!-- Intro -->
-    <section class="max-w-3xl mx-auto px-4 py-16 text-center">
-      <p class="text-lg text-text-light">
-        We understand that your vacation rental is more than just a property—it's your investment, your passion, and often your livelihood. That's why we treat every home as if it were our own, delivering meticulous care and attention to detail that keeps guests coming back.
+<BaseLayout>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-secondary-dark to-secondary py-20 md:py-32">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="font-serif text-4xl md:text-6xl text-primary mb-6 leading-tight">
+        Elevate Your Short-Term Rental
+      </h1>
+      <p class="text-xl text-text-light mb-8 max-w-2xl mx-auto">
+        Professional cleaning, management, and design services that help your property stand out and earn more.
       </p>
-    </section>
+      <a
+        href="#contact"
+        class="inline-block bg-primary text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-primary-dark transition-colors"
+      >
+        Get a Free Consultation
+      </a>
+    </div>
+  </section>
 
-    <!-- Services -->
-    <section id="services" class="max-w-6xl mx-auto px-4 py-16">
-      <h2 class="font-serif text-3xl text-primary text-center mb-12">Our Services</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+  <!-- Intro -->
+  <section class="max-w-3xl mx-auto px-4 py-16 text-center">
+    <p class="text-lg text-text-light">
+      We understand that your vacation rental is more than just a property—it's your investment, your passion, and often your livelihood. That's why we treat every home as if it were our own, delivering meticulous care and attention to detail that keeps guests coming back.
+    </p>
+  </section>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-          <div class="text-3xl mb-4">✨</div>
-          <h3 class="font-serif text-xl text-primary mb-3">Turnover & Cleaning</h3>
-          <p class="text-text-light">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="font-serif text-3xl text-primary text-center mb-12">Our Services</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <a href="/services/cleaning" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
+        <div class="text-3xl mb-4">✨</div>
+        <h3 class="font-serif text-xl text-primary mb-3">Turnover & Cleaning</h3>
+        <p class="text-text-light">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
+        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
+      </a>
+
+      <a href="/services/management" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
+        <div class="text-3xl mb-4">🏠</div>
+        <h3 class="font-serif text-xl text-primary mb-3">Property Management</h3>
+        <p class="text-text-light">Full-service management including guest communication, pricing optimization, and maintenance coordination.</p>
+        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
+      </a>
+
+      <a href="/services/design" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
+        <div class="text-3xl mb-4">🎨</div>
+        <h3 class="font-serif text-xl text-primary mb-3">Interior Design</h3>
+        <p class="text-text-light">Transform your space into a memorable retreat that photographs beautifully and earns 5-star reviews.</p>
+        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
+      </a>
+
+      <a href="/services/consulting" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
+        <div class="text-3xl mb-4">📈</div>
+        <h3 class="font-serif text-xl text-primary mb-3">Consulting</h3>
+        <p class="text-text-light">Launch strategy, listing optimization, and marketing guidance to maximize your rental income.</p>
+        <span class="inline-block mt-4 text-primary font-medium">Learn more →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="bg-secondary-dark py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="font-serif text-3xl text-primary text-center mb-12">What Our Clients Say</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
+          <div class="text-accent mb-3">★★★★★</div>
+          <blockquote class="font-serif italic text-text mb-4">
+            "Since hiring Promise Property, our booking rate has increased 40% and we've maintained a perfect 5-star rating. They truly care about every detail."
+          </blockquote>
+          <div class="text-text-light">
+            <span class="font-medium text-text">Sarah M.</span>
+            <span> · Airbnb Host, Bainbridge Island</span>
+          </div>
         </div>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-          <div class="text-3xl mb-4">🏠</div>
-          <h3 class="font-serif text-xl text-primary mb-3">Property Management</h3>
-          <p class="text-text-light">Full-service management including guest communication, pricing optimization, and maintenance coordination.</p>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
+          <div class="text-accent mb-3">★★★★★</div>
+          <blockquote class="font-serif italic text-text mb-4">
+            "The interior design consultation transformed our cabin from dated to destination-worthy. ROI paid for itself in the first month."
+          </blockquote>
+          <div class="text-text-light">
+            <span class="font-medium text-text">Michael & Lisa T.</span>
+            <span> · VRBO Owners, Poulsbo</span>
+          </div>
         </div>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-          <div class="text-3xl mb-4">🎨</div>
-          <h3 class="font-serif text-xl text-primary mb-3">Interior Design</h3>
-          <p class="text-text-light">Transform your space into a memorable retreat that photographs beautifully and earns 5-star reviews.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-primary/10">
-          <div class="text-3xl mb-4">📈</div>
-          <h3 class="font-serif text-xl text-primary mb-3">Consulting</h3>
-          <p class="text-text-light">Launch strategy, listing optimization, and marketing guidance to maximize your rental income.</p>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
+          <div class="text-accent mb-3">★★★★★</div>
+          <blockquote class="font-serif italic text-text mb-4">
+            "I was overwhelmed trying to manage turnovers myself. Now I have peace of mind knowing every guest arrives to a spotless home."
+          </blockquote>
+          <div class="text-text-light">
+            <span class="font-medium text-text">Jennifer K.</span>
+            <span> · Property Owner, Seattle</span>
+          </div>
         </div>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Testimonials -->
-    <section id="testimonials" class="bg-secondary-dark py-16">
-      <div class="max-w-6xl mx-auto px-4">
-        <h2 class="font-serif text-3xl text-primary text-center mb-12">What Our Clients Say</h2>
-        <div class="grid md:grid-cols-3 gap-6">
+  <!-- CTA / Contact -->
+  <section id="contact" class="max-w-4xl mx-auto px-4 py-16 text-center">
+    <h2 class="font-serif text-3xl text-primary mb-6">Ready to Get Started?</h2>
+    <p class="text-text-light mb-8">Let's discuss how we can help elevate your short-term rental.</p>
 
-          <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-            <div class="text-accent mb-3">★★★★★</div>
-            <blockquote class="font-serif italic text-text mb-4">
-              "Since hiring Promise Property, our booking rate has increased 40% and we've maintained a perfect 5-star rating. They truly care about every detail."
-            </blockquote>
-            <div class="text-text-light">
-              <span class="font-medium text-text">Sarah M.</span>
-              <span> · Airbnb Host, Bainbridge Island</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-            <div class="text-accent mb-3">★★★★★</div>
-            <blockquote class="font-serif italic text-text mb-4">
-              "The interior design consultation transformed our cabin from dated to destination-worthy. ROI paid for itself in the first month."
-            </blockquote>
-            <div class="text-text-light">
-              <span class="font-medium text-text">Michael & Lisa T.</span>
-              <span> · VRBO Owners, Poulsbo</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10">
-            <div class="text-accent mb-3">★★★★★</div>
-            <blockquote class="font-serif italic text-text mb-4">
-              "I was overwhelmed trying to manage turnovers myself. Now I have peace of mind knowing every guest arrives to a spotless home."
-            </blockquote>
-            <div class="text-text-light">
-              <span class="font-medium text-text">Jennifer K.</span>
-              <span> · Property Owner, Seattle</span>
-            </div>
-          </div>
-
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-primary/10 max-w-xl mx-auto">
+      <form name="contact" method="POST" data-netlify="true" class="space-y-4 text-left">
+        <input type="hidden" name="form-name" value="contact" />
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1">Name</label>
+          <input type="text" id="name" name="name" required class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
         </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section id="contact" class="max-w-4xl mx-auto px-4 py-16 text-center">
-      <h2 class="font-serif text-3xl text-primary mb-6">Ready to Get Started?</h2>
-      <p class="text-text-light mb-8">Let's discuss how we can help elevate your short-term rental.</p>
-
-      <div class="bg-white p-8 rounded-xl shadow-sm border border-primary/10 max-w-xl mx-auto">
-        <form class="space-y-4 text-left">
-          <div>
-            <label for="name" class="block text-sm font-medium mb-1">Name</label>
-            <input type="text" id="name" class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-medium mb-1">Email</label>
-            <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
-          </div>
-          <div>
-            <label for="message" class="block text-sm font-medium mb-1">How can we help?</label>
-            <textarea id="message" rows="3" class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none"></textarea>
-          </div>
-          <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors">
-            Send Message
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-primary text-white mt-16">
-      <div class="max-w-6xl mx-auto px-4 py-12">
-        <div class="grid md:grid-cols-3 gap-8">
-          <div>
-            <h3 class="font-serif text-xl mb-4">Promise Property</h3>
-            <p class="text-white/80">Professional Short-Term Rental Management</p>
-            <p class="text-white/60 mt-4 text-sm">Serving the greater Seattle area including Bainbridge Island, Kitsap County, and surrounding communities.</p>
-          </div>
-
-          <div>
-            <h4 class="font-semibold mb-4">Services</h4>
-            <ul class="space-y-2 text-white/80">
-              <li><a href="#services" class="hover:text-white">Turnover & Cleaning</a></li>
-              <li><a href="#services" class="hover:text-white">Property Management</a></li>
-              <li><a href="#services" class="hover:text-white">Interior Design</a></li>
-              <li><a href="#services" class="hover:text-white">Consulting</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="font-semibold mb-4">Contact</h4>
-            <ul class="space-y-2 text-white/80">
-              <li>hello@promiseproperty.com</li>
-              <li>Text: (206) 555-0123</li>
-            </ul>
-          </div>
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none" />
         </div>
-
-        <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60 text-sm">
-          <p>&copy; 2025 Promise Property Services. All rights reserved.</p>
-          <p class="mt-2">Licensed and insured. References available upon request.</p>
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1">How can we help?</label>
+          <textarea id="message" name="message" rows="3" class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none"></textarea>
         </div>
-      </div>
-    </footer>
-  </body>
-</html>
+        <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
