@@ -52,9 +52,20 @@ const pages = defineCollection({
   }),
 });
 
+const settings = defineCollection({
+  type: 'data',
+  schema: z.object({
+    email: z.string().optional(),
+    phone: z.string().optional(),
+    address: z.string().optional(),
+    serviceAreas: z.array(z.string()).optional(),
+  }),
+});
+
 export const collections = {
   services,
   testimonials,
   faqs,
   pages,
+  settings,
 };
