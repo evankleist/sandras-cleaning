@@ -63,10 +63,53 @@ const settings = defineCollection({
   }),
 });
 
+const siteStats = defineCollection({
+  type: 'data',
+  schema: z.object({
+    yearsExperience: z.number().default(5),
+    propertiesManaged: z.number().default(50),
+    fiveStarRating: z.boolean().default(true),
+    responseTime: z.string().default('24hr'),
+  }),
+});
+
+const guarantees = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional(),
+    order: z.number().default(0),
+  }),
+});
+
+const caseStudies = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string(),
+    location: z.string(),
+    propertyType: z.string(),
+    beforeImage: z.string().optional(),
+    afterImage: z.string().optional(),
+    ratingBefore: z.number().optional(),
+    ratingAfter: z.number().optional(),
+    revenueIncrease: z.string().optional(),
+    occupancyBefore: z.string().optional(),
+    occupancyAfter: z.string().optional(),
+    nightlyRateIncrease: z.string().optional(),
+    servicesUsed: z.array(z.string()).optional(),
+    testimonialQuote: z.string().optional(),
+    featured: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   services,
   testimonials,
   faqs,
   pages,
   settings,
+  siteStats,
+  guarantees,
+  caseStudies,
 };

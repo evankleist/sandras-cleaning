@@ -1,5 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Load content from CMS
+const stats = await getCollection('siteStats');
+const siteStats = stats[0]?.data || { yearsExperience: 5, propertiesManaged: 50, fiveStarRating: true, responseTime: '24hr' };
+
+const guaranteesData = await getCollection('guarantees');
+const guarantees = guaranteesData.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+
+const testimonialsData = await getCollection('testimonials');
+const testimonials = testimonialsData.filter(t => t.data.visible !== false);
+
+const caseStudiesData = await getCollection('caseStudies');
+const caseStudies = caseStudiesData.filter(c => c.data.featured);
+
+const faqsData = await getCollection('faqs');
+const faqs = faqsData.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+
+// Icon mapping for guarantees
+const icons: Record<string, string> = {
+  'shield-check': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />',
+  'clock': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />',
+  'currency-dollar': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />',
+  'star': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />',
+  'heart': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />',
+};
 ---
 
 <BaseLayout>
@@ -12,10 +38,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-secondary/90 z-[1]"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
       <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight drop-shadow-lg animate-fade-in">
-        Elevate Your Short-Term Rental
+        Your Property, Our Promise
       </h1>
       <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow animate-fade-in-delay">
-        Professional cleaning, management, and design services that help your property stand out and earn more.
+        Boutique short-term rental management for Seattle, Bainbridge Island, and Kitsap County. Every service is a promise kept.
       </p>
       <a
         href="#contact"
@@ -32,17 +58,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- Intro with side image -->
+  <!-- Trust Stats Bar -->
+  <section class="bg-primary text-white py-8">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="animate-on-scroll">
+          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.yearsExperience}+</div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Years Experience</div>
+        </div>
+        <div class="animate-on-scroll">
+          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.propertiesManaged}+</div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Properties Managed</div>
+        </div>
+        {siteStats.fiveStarRating && (
+          <div class="animate-on-scroll">
+            <div class="text-4xl md:text-5xl font-bold mb-1">100%</div>
+            <div class="text-white/80 text-sm uppercase tracking-wide">5-Star Rating</div>
+          </div>
+        )}
+        <div class="animate-on-scroll">
+          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.responseTime}</div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Response Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Promise / Differentiator -->
   <section class="max-w-6xl mx-auto px-4 py-20">
     <div class="grid md:grid-cols-2 gap-12 items-center">
       <div class="animate-on-scroll">
-        <h2 class="font-serif text-3xl md:text-4xl text-primary mb-6">Your Property Deserves the Best</h2>
+        <h2 class="font-serif text-3xl md:text-4xl text-primary mb-6">Why Promise?</h2>
         <p class="text-lg text-text-light mb-4">
-          We understand that your vacation rental is more than just a property—it's your investment, your passion, and often your livelihood.
+          Unlike national chains that treat your property as one of thousands, we offer <strong>boutique, hands-on management</strong>. We intentionally limit our roster so every home gets the attention it deserves.
         </p>
-        <p class="text-lg text-text-light">
-          That's why we treat every home as if it were our own, delivering meticulous care and attention to detail that keeps guests coming back.
+        <p class="text-lg text-text-light mb-6">
+          When you call, you get Promise—not a call center. We live in the communities we serve and treat every property like our own.
         </p>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Direct contact with Promise</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Tailored to your property</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Quality over volume</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Local Seattle/Kitsap expert</span>
+          </div>
+        </div>
       </div>
       <div class="rounded-2xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-500">
         <img
@@ -53,6 +131,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
+
+  <!-- Promise Guarantees -->
+  {guarantees.length > 0 && (
+    <section class="bg-secondary py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">The Promise Guarantee</h2>
+        <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Every service comes with our commitment to excellence</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          {guarantees.map((guarantee) => (
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 text-center hover:shadow-lg transition-shadow">
+              <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[guarantee.data.icon || 'shield-check']} />
+              </div>
+              <h3 class="font-serif text-xl text-primary mb-2">{guarantee.data.title}</h3>
+              <p class="text-text-light text-sm">{guarantee.data.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Services with images -->
   <section id="services" class="bg-secondary-dark py-20">
@@ -72,7 +171,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="p-6">
             <h3 class="font-serif text-xl text-primary mb-2">Turnover & Cleaning</h3>
             <p class="text-text-light text-sm">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
           </div>
         </a>
 
@@ -87,7 +186,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="p-6">
             <h3 class="font-serif text-xl text-primary mb-2">Property Management</h3>
             <p class="text-text-light text-sm">Full-service management including guest communication, pricing, and maintenance.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
           </div>
         </a>
 
@@ -102,7 +201,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="p-6">
             <h3 class="font-serif text-xl text-primary mb-2">Interior Design</h3>
             <p class="text-text-light text-sm">Transform your space into a memorable retreat that photographs beautifully.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
           </div>
         </a>
 
@@ -117,7 +216,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="p-6">
             <h3 class="font-serif text-xl text-primary mb-2">Consulting</h3>
             <p class="text-text-light text-sm">Launch strategy, listing optimization, and marketing guidance.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more →</span>
+            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
           </div>
         </a>
 
@@ -139,27 +238,70 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- Featured Properties / Gallery -->
-  <section class="py-20">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Properties We've Transformed</h2>
-      <p class="text-text-light text-center mb-12">See the difference professional care makes</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
-          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" alt="Modern apartment" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
-        </div>
-        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Luxury bedroom" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
-        </div>
-        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
-          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80" alt="Cozy cabin" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
-        </div>
-        <div class="rounded-xl overflow-hidden shadow-md group cursor-pointer">
-          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80" alt="Beach house kitchen" class="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+  <!-- Case Studies -->
+  {caseStudies.length > 0 && (
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Success Stories</h2>
+        <p class="text-text-light text-center mb-12">Real results from real properties</p>
+        <div class="grid md:grid-cols-2 gap-8">
+          {caseStudies.map((study) => (
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-primary/10">
+              <div class="grid grid-cols-2">
+                <div class="relative">
+                  <img src={study.data.beforeImage} alt="Before" class="w-full h-48 object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Before</span>
+                </div>
+                <div class="relative">
+                  <img src={study.data.afterImage} alt="After" class="w-full h-48 object-cover" />
+                  <span class="absolute bottom-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">After</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl text-primary mb-1">{study.data.title}</h3>
+                <p class="text-text-light text-sm mb-4">{study.data.location} &bull; {study.data.propertyType}</p>
+
+                <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                  {study.data.ratingBefore && study.data.ratingAfter && (
+                    <div class="bg-secondary rounded-lg p-3">
+                      <div class="text-lg font-bold text-primary">{study.data.ratingBefore} &rarr; {study.data.ratingAfter}</div>
+                      <div class="text-xs text-text-light">Star Rating</div>
+                    </div>
+                  )}
+                  {study.data.revenueIncrease && (
+                    <div class="bg-secondary rounded-lg p-3">
+                      <div class="text-lg font-bold text-primary">{study.data.revenueIncrease}</div>
+                      <div class="text-xs text-text-light">Revenue</div>
+                    </div>
+                  )}
+                  {study.data.occupancyBefore && study.data.occupancyAfter && (
+                    <div class="bg-secondary rounded-lg p-3">
+                      <div class="text-lg font-bold text-primary">{study.data.occupancyBefore} &rarr; {study.data.occupancyAfter}</div>
+                      <div class="text-xs text-text-light">Occupancy</div>
+                    </div>
+                  )}
+                </div>
+
+                {study.data.testimonialQuote && (
+                  <blockquote class="text-text-light text-sm italic border-l-4 border-primary/30 pl-4">
+                    "{study.data.testimonialQuote}"
+                  </blockquote>
+                )}
+
+                {study.data.servicesUsed && study.data.servicesUsed.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {study.data.servicesUsed.map((service: string) => (
+                      <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">{service}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- Testimonials -->
   <section id="testimonials" class="bg-secondary-dark py-20">
@@ -167,52 +309,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">What Our Clients Say</h2>
       <p class="text-text-light text-center mb-12">Join dozens of satisfied property owners</p>
       <div class="grid md:grid-cols-3 gap-6">
-
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
-          <div class="flex items-center gap-4 mb-4">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
-            <div>
-              <div class="font-medium text-text">Sarah M.</div>
-              <div class="text-sm text-text-light">Bainbridge Island</div>
+        {testimonials.slice(0, 6).map((testimonial, index) => (
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-4 mb-4">
+              <img
+                src={`https://images.unsplash.com/photo-${['1494790108377-be9c29b29330', '1507003211169-0a1dd7228f2d', '1438761681033-6461ffad8d80', '1472099645785-5658abf4ff4e', '1544005313-94ddf0286df2', '1500648767791-00dcc994a43e'][index % 6]}?w=100&q=80`}
+                alt={testimonial.data.clientName}
+                class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
+              />
+              <div>
+                <div class="font-medium text-text">{testimonial.data.clientName}</div>
+                {testimonial.data.propertyType && (
+                  <div class="text-sm text-text-light">{testimonial.data.propertyType}</div>
+                )}
+              </div>
             </div>
+            {testimonial.data.rating && (
+              <div class="text-accent mb-3 text-lg">{'★'.repeat(testimonial.data.rating)}{'☆'.repeat(5 - testimonial.data.rating)}</div>
+            )}
+            <blockquote class="text-text-light">
+              "{testimonial.data.quote}"
+            </blockquote>
           </div>
-          <div class="text-accent mb-3 text-lg">★★★★★</div>
-          <blockquote class="text-text-light">
-            "Since hiring Promise Property, our booking rate has increased 40% and we've maintained a perfect 5-star rating. They truly care about every detail."
-          </blockquote>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
-          <div class="flex items-center gap-4 mb-4">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Michael" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
-            <div>
-              <div class="font-medium text-text">Michael T.</div>
-              <div class="text-sm text-text-light">Poulsbo</div>
-            </div>
-          </div>
-          <div class="text-accent mb-3 text-lg">★★★★★</div>
-          <blockquote class="text-text-light">
-            "The interior design consultation transformed our cabin from dated to destination-worthy. ROI paid for itself in the first month."
-          </blockquote>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
-          <div class="flex items-center gap-4 mb-4">
-            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Jennifer" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20" />
-            <div>
-              <div class="font-medium text-text">Jennifer K.</div>
-              <div class="text-sm text-text-light">Seattle</div>
-            </div>
-          </div>
-          <div class="text-accent mb-3 text-lg">★★★★★</div>
-          <blockquote class="text-text-light">
-            "I was overwhelmed trying to manage turnovers myself. Now I have peace of mind knowing every guest arrives to a spotless home."
-          </blockquote>
-        </div>
-
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- FAQ Section -->
+  {faqs.length > 0 && (
+    <section id="faq" class="py-20">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Frequently Asked Questions</h2>
+        <p class="text-text-light text-center mb-12">Everything you need to know about working with Promise</p>
+        <div class="space-y-4">
+          {faqs.map((faq, index) => (
+            <div class="faq-item border border-primary/20 rounded-xl overflow-hidden">
+              <button
+                class="faq-trigger w-full flex items-center justify-between p-5 text-left bg-white hover:bg-secondary/50 transition-colors"
+                data-faq-index={index}
+              >
+                <span class="font-medium text-text pr-4">{faq.data.question}</span>
+                <svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-content hidden bg-secondary/30 px-5 pb-5">
+                <p class="text-text-light">{faq.data.answer}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- CTA / Contact with parallax -->
   <section id="contact" class="relative py-24 overflow-hidden">
@@ -304,4 +454,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       background-attachment: scroll;
     }
   }
+
+  /* FAQ Accordion */
+  .faq-item.open .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-item.open .faq-content {
+    display: block;
+  }
 </style>
+
+<script>
+  // FAQ Accordion functionality
+  document.querySelectorAll('.faq-trigger').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      const isOpen = item?.classList.contains('open');
+
+      // Close all other items
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+      // Toggle current item
+      if (!isOpen) {
+        item?.classList.add('open');
+      }
+    });
+  });
+</script>

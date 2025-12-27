@@ -1,0 +1,16 @@
+{
+  "title": "Capitol Hill Modern Condo",
+  "location": "Seattle",
+  "propertyType": "Urban Condo",
+  "beforeImage": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+  "afterImage": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+  "ratingBefore": 4.2,
+  "ratingAfter": 5.0,
+  "revenueIncrease": "+32%",
+  "occupancyBefore": "65%",
+  "occupancyAfter": "89%",
+  "nightlyRateIncrease": "+$30",
+  "servicesUsed": ["Turnover Cleaning", "Property Management"],
+  "testimonialQuote": "I went from stressed-out self-manager to hands-off owner with better reviews and more income.",
+  "featured": true
+}
