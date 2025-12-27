@@ -22,7 +22,7 @@ collections:
     extension: "json"
     fields:
       - { label: "Client Name", name: "clientName", widget: "string" }
-      - { label: "Property Type/Location", name: "propertyType", widget: "string", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false, hint: "e.g., Bainbridge Island" }
       - { label: "Quote", name: "quote", widget: "text" }
       - { label: "Rating", name: "rating", widget: "number", min: 1, max: 5, default: 5, required: false }
       - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false }
@@ -41,29 +41,9 @@ collections:
       - label: "Category"
         name: "category"
         widget: "select"
-        options: ["general", "cleaning", "management", "design", "consulting", "pricing"]
+        options: ["general", "services", "pricing", "booking"]
         default: "general"
       - { label: "Order", name: "order", widget: "number", default: 0 }
-
-  # Services
-  - name: "services"
-    label: "Services"
-    folder: "src/content/services"
-    create: true
-    slug: "{{slug}}"
-    extension: "md"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Short Description", name: "shortDescription", widget: "text" }
-      - { label: "Icon (emoji)", name: "icon", widget: "string", required: false }
-      - { label: "Order", name: "order", widget: "number", default: 0 }
-      - label: "Bullet Points"
-        name: "bulletPoints"
-        widget: "list"
-        required: false
-        field: { label: "Point", name: "point", widget: "string" }
-      - { label: "Pricing Note", name: "pricingNote", widget: "string", required: false }
-      - { label: "Full Description", name: "body", widget: "markdown" }
 
   # Site Settings
   - name: "settings"
@@ -80,15 +60,15 @@ collections:
             name: "serviceAreas"
             widget: "list"
             field: { label: "Area", name: "area", widget: "string" }
-          - { label: "Calendly URL", name: "calendlyUrl", widget: "string", hint: "Your Calendly scheduling link (e.g., https://calendly.com/your-name/consultation)" }
+          - { label: "Calendly URL", name: "calendlyUrl", widget: "string", hint: "Your Calendly scheduling link" }
       - name: "stats"
         label: "Trust Stats"
         file: "src/content/siteStats/stats.json"
         fields:
-          - { label: "Years of Experience", name: "yearsExperience", widget: "number", min: 1, default: 5 }
-          - { label: "Properties Managed", name: "propertiesManaged", widget: "number", min: 1, default: 50 }
-          - { label: "Show 5-Star Rating", name: "fiveStarRating", widget: "boolean", default: true }
-          - { label: "Response Time", name: "responseTime", widget: "string", default: "24hr" }
+          - { label: "Years of Experience", name: "yearsExperience", widget: "number", min: 1, default: 10 }
+          - { label: "Homes Served", name: "homesServed", widget: "number", min: 1, default: 200 }
+          - { label: "Satisfaction Rate", name: "satisfactionRate", widget: "string", default: "100%" }
+          - { label: "Response Time", name: "responseTime", widget: "string", default: "Same Day" }
 
   # Guarantees
   - name: "guarantees"
@@ -100,32 +80,5 @@ collections:
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Description", name: "description", widget: "text" }
-      - { label: "Icon", name: "icon", widget: "select", options: ["shield-check", "clock", "currency-dollar", "star", "heart"], default: "shield-check" }
+      - { label: "Icon", name: "icon", widget: "select", options: ["sparkles", "shield-check", "clock", "currency-dollar", "star", "heart"], default: "sparkles" }
       - { label: "Order", name: "order", widget: "number", default: 0 }
-
-  # Case Studies
-  - name: "caseStudies"
-    label: "Case Studies"
-    folder: "src/content/caseStudies"
-    create: true
-    slug: "{{slug}}"
-    extension: "json"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Location", name: "location", widget: "string" }
-      - { label: "Property Type", name: "propertyType", widget: "string" }
-      - { label: "Before Image", name: "beforeImage", widget: "image", required: false }
-      - { label: "After Image", name: "afterImage", widget: "image", required: false }
-      - { label: "Rating Before", name: "ratingBefore", widget: "number", value_type: "float", min: 1, max: 5, required: false }
-      - { label: "Rating After", name: "ratingAfter", widget: "number", value_type: "float", min: 1, max: 5, required: false }
-      - { label: "Revenue Increase", name: "revenueIncrease", widget: "string", required: false, hint: "e.g., +47%" }
-      - { label: "Occupancy Before", name: "occupancyBefore", widget: "string", required: false, hint: "e.g., 58%" }
-      - { label: "Occupancy After", name: "occupancyAfter", widget: "string", required: false, hint: "e.g., 82%" }
-      - { label: "Nightly Rate Increase", name: "nightlyRateIncrease", widget: "string", required: false, hint: "e.g., +$45" }
-      - label: "Services Used"
-        name: "servicesUsed"
-        widget: "list"
-        required: false
-        field: { label: "Service", name: "service", widget: "string" }
-      - { label: "Testimonial Quote", name: "testimonialQuote", widget: "text", required: false }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }

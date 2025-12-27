@@ -4,16 +4,13 @@ import { getCollection } from 'astro:content';
 
 // Load content from CMS
 const stats = await getCollection('siteStats');
-const siteStats = stats[0]?.data || { yearsExperience: 5, propertiesManaged: 50, fiveStarRating: true, responseTime: '24hr' };
+const siteStats = stats[0]?.data || { yearsExperience: 10, homesServed: 200, satisfactionRate: '100%', responseTime: 'Same Day' };
 
 const guaranteesData = await getCollection('guarantees');
 const guarantees = guaranteesData.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
 
 const testimonialsData = await getCollection('testimonials');
 const testimonials = testimonialsData.filter(t => t.data.visible !== false);
-
-const caseStudiesData = await getCollection('caseStudies');
-const caseStudies = caseStudiesData.filter(c => c.data.featured);
 
 const faqsData = await getCollection('faqs');
 const faqs = faqsData.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
@@ -24,6 +21,7 @@ const icons: Record<string, string> = {
   'clock': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />',
   'currency-dollar': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />',
   'star': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />',
+  'sparkles': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />',
   'heart': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />',
 };
 ---
@@ -33,22 +31,33 @@ const icons: Record<string, string> = {
   <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
     <div
       class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-      style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80');"
+      style="background-image: url('https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=1920&q=80');"
     ></div>
     <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-secondary/90 z-[1]"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
       <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight drop-shadow-lg animate-fade-in">
-        Your Property, Our Promise
+        A Clean Home, A Clear Mind
       </h1>
       <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow animate-fade-in-delay">
-        Boutique short-term rental management for Seattle, Bainbridge Island, and Kitsap County. Every service is a promise kept.
+        Professional house cleaning services for Kitsap County and Bainbridge Island. Let Sandra take care of the cleaning so you can enjoy your home.
       </p>
-      <a
-        href="#contact"
-        class="inline-block bg-white text-primary px-8 py-4 rounded-lg text-lg font-medium hover:bg-secondary hover:scale-105 transition-all shadow-lg animate-fade-in-delay-2"
-      >
-        Get a Free Consultation
-      </a>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
+        <a
+          href="#contact"
+          class="inline-block bg-white text-primary px-8 py-4 rounded-lg text-lg font-medium hover:bg-secondary hover:scale-105 transition-all shadow-lg"
+        >
+          Get a Free Quote
+        </a>
+        <a
+          href="tel:+12065550123"
+          class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-white/10 transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          (206) 555-0123
+        </a>
+      </div>
     </div>
     <!-- Scroll indicator -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
@@ -67,15 +76,13 @@ const icons: Record<string, string> = {
           <div class="text-white/80 text-sm uppercase tracking-wide">Years Experience</div>
         </div>
         <div class="animate-on-scroll">
-          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.propertiesManaged}+</div>
-          <div class="text-white/80 text-sm uppercase tracking-wide">Properties Managed</div>
+          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.homesServed}+</div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Homes Served</div>
         </div>
-        {siteStats.fiveStarRating && (
-          <div class="animate-on-scroll">
-            <div class="text-4xl md:text-5xl font-bold mb-1">100%</div>
-            <div class="text-white/80 text-sm uppercase tracking-wide">5-Star Rating</div>
-          </div>
-        )}
+        <div class="animate-on-scroll">
+          <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.satisfactionRate}</div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Satisfaction Rate</div>
+        </div>
         <div class="animate-on-scroll">
           <div class="text-4xl md:text-5xl font-bold mb-1">{siteStats.responseTime}</div>
           <div class="text-white/80 text-sm uppercase tracking-wide">Response Time</div>
@@ -84,65 +91,160 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  <!-- Why Promise / Differentiator -->
+  <!-- Services -->
+  <section id="services" class="bg-secondary-dark py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Cleaning Services</h2>
+      <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Professional cleaning tailored to your needs</p>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=80"
+              alt="Regular house cleaning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Regular Cleaning</h3>
+            <p class="text-text-light text-sm mb-4">Weekly, bi-weekly, or monthly cleaning to keep your home consistently fresh and tidy. Perfect for busy families and professionals.</p>
+            <ul class="text-sm text-text-light space-y-1">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Dusting & vacuuming
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Kitchen & bathroom cleaning
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Mopping floors
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80"
+              alt="Deep cleaning service"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Deep Cleaning</h3>
+            <p class="text-text-light text-sm mb-4">A thorough, top-to-bottom clean that reaches every corner. Ideal for spring cleaning or preparing for special occasions.</p>
+            <ul class="text-sm text-text-light space-y-1">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Inside appliances & cabinets
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Baseboards & light fixtures
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Window sills & blinds
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80"
+              alt="Move-in move-out cleaning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl text-primary mb-2">Move-in / Move-out</h3>
+            <p class="text-text-light text-sm mb-4">Make your move stress-free with a spotless start or finish. Get your deposit back or welcome yourself to a pristine new home.</p>
+            <ul class="text-sm text-text-light space-y-1">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Complete deep clean
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                All closets & storage areas
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Garage & exterior entry
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Sandra -->
   <section class="max-w-6xl mx-auto px-4 py-20">
     <div class="grid md:grid-cols-2 gap-12 items-center">
       <div class="animate-on-scroll">
-        <h2 class="font-serif text-3xl md:text-4xl text-primary mb-6">Why Promise?</h2>
+        <h2 class="font-serif text-3xl md:text-4xl text-primary mb-6">Why Choose Sandra?</h2>
         <p class="text-lg text-text-light mb-4">
-          Unlike national chains that treat your property as one of thousands, we offer <strong>boutique, hands-on management</strong>. We intentionally limit our roster so every home gets the attention it deserves.
+          When you hire Sandra, you get <strong>Sandra</strong>—not a rotating crew of strangers. I take pride in building relationships with my clients and treating every home like my own.
         </p>
         <p class="text-lg text-text-light mb-6">
-          When you call, you get Promise—not a call center. We live in the communities we serve and treat every property like our own.
+          As a local Kitsap County resident, I understand the unique needs of our community. You'll always know who's coming to your home, and you can count on consistent, high-quality results every time.
         </p>
         <div class="grid grid-cols-2 gap-4 text-sm">
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
-            <span>Direct contact with Promise</span>
+            <span>Same cleaner every visit</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
-            <span>Tailored to your property</span>
+            <span>Licensed & insured</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
-            <span>Quality over volume</span>
+            <span>Eco-friendly products</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
-            <span>Local Seattle/Kitsap expert</span>
+            <span>Flexible scheduling</span>
           </div>
         </div>
       </div>
       <div class="rounded-2xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-500">
         <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-          alt="Elegant living room interior"
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80"
+          alt="Clean, bright kitchen"
           class="w-full h-80 object-cover"
         />
       </div>
     </div>
   </section>
 
-  <!-- Promise Guarantees -->
+  <!-- Guarantees -->
   {guarantees.length > 0 && (
     <section class="bg-secondary py-16">
       <div class="max-w-6xl mx-auto px-4">
-        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">The Promise Guarantee</h2>
-        <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Every service comes with our commitment to excellence</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">My Promise to You</h2>
+        <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Every cleaning comes with my commitment to excellence</p>
         <div class="grid md:grid-cols-3 gap-8">
           {guarantees.map((guarantee) => (
             <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 text-center hover:shadow-lg transition-shadow">
               <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[guarantee.data.icon || 'shield-check']} />
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[guarantee.data.icon || 'sparkles']} />
               </div>
               <h3 class="font-serif text-xl text-primary mb-2">{guarantee.data.title}</h3>
               <p class="text-text-light text-sm">{guarantee.data.description}</p>
@@ -153,174 +255,36 @@ const icons: Record<string, string> = {
     </section>
   )}
 
-  <!-- Services with images -->
-  <section id="services" class="bg-secondary-dark py-20">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Our Services</h2>
-      <p class="text-text-light text-center mb-12 max-w-2xl mx-auto">Comprehensive solutions tailored to your short-term rental needs</p>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <a href="/services/cleaning" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
-          <div class="h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80"
-              alt="Professional cleaning"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="font-serif text-xl text-primary mb-2">Turnover & Cleaning</h3>
-            <p class="text-text-light text-sm">Hotel-quality cleaning between every guest. Linens, restocking, and inspection included.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
-          </div>
-        </a>
-
-        <a href="/services/management" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
-          <div class="h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80"
-              alt="Property management"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="font-serif text-xl text-primary mb-2">Property Management</h3>
-            <p class="text-text-light text-sm">Full-service management including guest communication, pricing, and maintenance.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
-          </div>
-        </a>
-
-        <a href="/services/design" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
-          <div class="h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80"
-              alt="Interior design"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="font-serif text-xl text-primary mb-2">Interior Design</h3>
-            <p class="text-text-light text-sm">Transform your space into a memorable retreat that photographs beautifully.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
-          </div>
-        </a>
-
-        <a href="/services/consulting" class="group block bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary/10 hover:-translate-y-2">
-          <div class="h-48 overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80"
-              alt="Business consulting"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
-          </div>
-          <div class="p-6">
-            <h3 class="font-serif text-xl text-primary mb-2">Consulting</h3>
-            <p class="text-text-light text-sm">Launch strategy, listing optimization, and marketing guidance.</p>
-            <span class="inline-block mt-4 text-primary font-medium text-sm group-hover:translate-x-2 transition-transform">Learn more &rarr;</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
   <!-- Parallax divider -->
   <section class="relative h-[40vh] flex items-center justify-center overflow-hidden">
     <div
       class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-      style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80');"
+      style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1920&q=80');"
     ></div>
     <div class="absolute inset-0 bg-primary/60 z-[1]"></div>
     <div class="relative z-10 text-center px-4">
       <p class="font-serif text-3xl md:text-4xl text-white max-w-3xl mx-auto leading-relaxed">
-        "Every property tells a story. We help you write a bestseller."
+        "A clean home is a happy home."
       </p>
     </div>
   </section>
 
-  <!-- Case Studies -->
-  {caseStudies.length > 0 && (
-    <section class="py-20">
-      <div class="max-w-6xl mx-auto px-4">
-        <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Success Stories</h2>
-        <p class="text-text-light text-center mb-12">Real results from real properties</p>
-        <div class="grid md:grid-cols-2 gap-8">
-          {caseStudies.map((study) => (
-            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-primary/10">
-              <div class="grid grid-cols-2">
-                <div class="relative">
-                  <img src={study.data.beforeImage} alt="Before" class="w-full h-48 object-cover" />
-                  <span class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Before</span>
-                </div>
-                <div class="relative">
-                  <img src={study.data.afterImage} alt="After" class="w-full h-48 object-cover" />
-                  <span class="absolute bottom-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">After</span>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="font-serif text-xl text-primary mb-1">{study.data.title}</h3>
-                <p class="text-text-light text-sm mb-4">{study.data.location} &bull; {study.data.propertyType}</p>
-
-                <div class="grid grid-cols-3 gap-4 mb-4 text-center">
-                  {study.data.ratingBefore && study.data.ratingAfter && (
-                    <div class="bg-secondary rounded-lg p-3">
-                      <div class="text-lg font-bold text-primary">{study.data.ratingBefore} &rarr; {study.data.ratingAfter}</div>
-                      <div class="text-xs text-text-light">Star Rating</div>
-                    </div>
-                  )}
-                  {study.data.revenueIncrease && (
-                    <div class="bg-secondary rounded-lg p-3">
-                      <div class="text-lg font-bold text-primary">{study.data.revenueIncrease}</div>
-                      <div class="text-xs text-text-light">Revenue</div>
-                    </div>
-                  )}
-                  {study.data.occupancyBefore && study.data.occupancyAfter && (
-                    <div class="bg-secondary rounded-lg p-3">
-                      <div class="text-lg font-bold text-primary">{study.data.occupancyBefore} &rarr; {study.data.occupancyAfter}</div>
-                      <div class="text-xs text-text-light">Occupancy</div>
-                    </div>
-                  )}
-                </div>
-
-                {study.data.testimonialQuote && (
-                  <blockquote class="text-text-light text-sm italic border-l-4 border-primary/30 pl-4">
-                    "{study.data.testimonialQuote}"
-                  </blockquote>
-                )}
-
-                {study.data.servicesUsed && study.data.servicesUsed.length > 0 && (
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    {study.data.servicesUsed.map((service: string) => (
-                      <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">{service}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <!-- Testimonials -->
   <section id="testimonials" class="bg-secondary-dark py-20">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">What Our Clients Say</h2>
-      <p class="text-text-light text-center mb-12">Join dozens of satisfied property owners</p>
+      <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">What My Clients Say</h2>
+      <p class="text-text-light text-center mb-12">Join dozens of satisfied homeowners</p>
       <div class="grid md:grid-cols-3 gap-6">
         {testimonials.slice(0, 6).map((testimonial, index) => (
           <div class="bg-white p-6 rounded-xl shadow-sm border border-primary/10 hover:shadow-lg transition-shadow">
             <div class="flex items-center gap-4 mb-4">
-              <img
-                src={`https://images.unsplash.com/photo-${['1494790108377-be9c29b29330', '1507003211169-0a1dd7228f2d', '1438761681033-6461ffad8d80', '1472099645785-5658abf4ff4e', '1544005313-94ddf0286df2', '1500648767791-00dcc994a43e'][index % 6]}?w=100&q=80`}
-                alt={testimonial.data.clientName}
-                class="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
-              />
+              <div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="text-primary font-bold text-lg">{testimonial.data.clientName.charAt(0)}</span>
+              </div>
               <div>
                 <div class="font-medium text-text">{testimonial.data.clientName}</div>
-                {testimonial.data.propertyType && (
-                  <div class="text-sm text-text-light">{testimonial.data.propertyType}</div>
+                {testimonial.data.location && (
+                  <div class="text-sm text-text-light">{testimonial.data.location}</div>
                 )}
               </div>
             </div>
@@ -341,7 +305,7 @@ const icons: Record<string, string> = {
     <section id="faq" class="py-20">
       <div class="max-w-3xl mx-auto px-4">
         <h2 class="font-serif text-3xl md:text-4xl text-primary text-center mb-4">Frequently Asked Questions</h2>
-        <p class="text-text-light text-center mb-12">Everything you need to know about working with Promise</p>
+        <p class="text-text-light text-center mb-12">Everything you need to know about working with Sandra</p>
         <div class="space-y-4">
           {faqs.map((faq, index) => (
             <div class="faq-item border border-primary/20 rounded-xl overflow-hidden">
@@ -364,57 +328,66 @@ const icons: Record<string, string> = {
     </section>
   )}
 
-  <!-- CTA / Contact with parallax -->
+  <!-- CTA / Contact -->
   <section id="contact" class="relative py-24 overflow-hidden">
     <div
       class="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-      style="background-image: url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1920&q=80');"
+      style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&q=80');"
     ></div>
     <div class="absolute inset-0 bg-primary/85 z-[1]"></div>
     <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
-      <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">Ready to Get Started?</h2>
-      <p class="text-white/80 mb-12 text-lg">Let's discuss how we can help elevate your short-term rental.</p>
+      <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">Ready for a Cleaner Home?</h2>
+      <p class="text-white/80 mb-12 text-lg">Get in touch for a free quote. I'll get back to you within 24 hours.</p>
 
-      <div class="grid md:grid-cols-2 gap-8 items-start">
-        <!-- Schedule a Call -->
-        <div class="bg-white p-8 rounded-2xl shadow-2xl text-center">
-          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="grid md:grid-cols-3 gap-6 items-start">
+        <!-- Phone -->
+        <div class="bg-white p-6 rounded-2xl shadow-2xl text-center">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-primary mb-2">Call or Text</h3>
+          <a href="tel:+12065550123" class="text-2xl font-bold text-primary hover:text-primary-dark transition-colors">
+            (206) 555-0123
+          </a>
+          <p class="text-xs text-text-muted mt-2">Available Mon-Sat, 8am-6pm</p>
+        </div>
+
+        <!-- Schedule -->
+        <div class="bg-white p-6 rounded-2xl shadow-2xl text-center">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 class="font-serif text-2xl text-primary mb-2">Schedule a Call</h3>
-          <p class="text-text-light mb-6">Book a free 30-minute consultation at a time that works for you.</p>
+          <h3 class="font-serif text-xl text-primary mb-2">Schedule Online</h3>
           <a
             href=""
-            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/promise-property/consultation'});return false;"
-            class="inline-block w-full bg-primary text-white px-6 py-4 rounded-lg font-medium hover:bg-primary-dark hover:scale-[1.02] transition-all"
+            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/sandras-cleaning/quote'});return false;"
+            class="inline-block w-full bg-primary text-white px-4 py-3 rounded-lg font-medium hover:bg-primary-dark hover:scale-[1.02] transition-all"
           >
-            Pick a Time
+            Book a Quote
           </a>
-          <p class="text-xs text-text-muted mt-4">Free, no obligation consultation</p>
+          <p class="text-xs text-text-muted mt-2">Free, no obligation</p>
         </div>
 
         <!-- Contact Form -->
-        <div class="bg-white p-8 rounded-2xl shadow-2xl">
-          <h3 class="font-serif text-2xl text-primary mb-2 text-center">Send a Message</h3>
-          <p class="text-text-light mb-6 text-center">We'll get back to you within 24 hours.</p>
-          <form name="contact" method="POST" data-netlify="true" class="space-y-4 text-left">
+        <div class="bg-white p-6 rounded-2xl shadow-2xl">
+          <h3 class="font-serif text-xl text-primary mb-4 text-center">Send a Message</h3>
+          <form name="contact" method="POST" data-netlify="true" class="space-y-3 text-left">
             <input type="hidden" name="form-name" value="contact" />
             <div>
-              <label for="name" class="block text-sm font-medium mb-1">Name</label>
-              <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
+              <input type="text" id="name" name="name" placeholder="Your name" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm" />
             </div>
             <div>
-              <label for="email" class="block text-sm font-medium mb-1">Email</label>
-              <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
+              <input type="email" id="email" name="email" placeholder="Email address" required class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm" />
             </div>
             <div>
-              <label for="message" class="block text-sm font-medium mb-1">How can we help?</label>
-              <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"></textarea>
+              <textarea id="message" name="message" rows="2" placeholder="Tell me about your cleaning needs..." class="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none text-sm"></textarea>
             </div>
-            <button type="submit" class="w-full bg-primary text-white px-6 py-4 rounded-lg font-medium hover:bg-primary-dark hover:scale-[1.02] transition-all">
-              Send Message
+            <button type="submit" class="w-full bg-primary text-white px-4 py-3 rounded-lg font-medium hover:bg-primary-dark hover:scale-[1.02] transition-all">
+              Send
             </button>
           </form>
         </div>

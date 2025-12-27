@@ -9,12 +9,11 @@ const { currentPath = '/' } = Astro.props;
 <header class="bg-secondary-dark border-b border-primary/10">
   <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
     <a href="/" class="font-serif text-2xl text-primary font-semibold">
-      Promise Property
+      Sandra's Cleaning
     </a>
     <div class="hidden md:flex items-center gap-8">
       <a href="/" class:list={["transition-colors", currentPath === '/' ? "text-primary font-medium" : "text-text hover:text-primary"]}>Home</a>
-      <a href="/about" class:list={["transition-colors", currentPath === '/about' ? "text-primary font-medium" : "text-text hover:text-primary"]}>About</a>
-      <a href="/services" class:list={["transition-colors", currentPath.startsWith('/services') ? "text-primary font-medium" : "text-text hover:text-primary"]}>Services</a>
+      <a href="/#services" class="text-text hover:text-primary transition-colors">Services</a>
       <a href="/#testimonials" class="text-text hover:text-primary transition-colors">Testimonials</a>
       <a href="/#contact" class="text-text hover:text-primary transition-colors">Contact</a>
     </div>
@@ -22,7 +21,7 @@ const { currentPath = '/' } = Astro.props;
       href="/#contact"
       class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium"
     >
-      Free Consultation
+      Get a Quote
     </a>
   </nav>
 </header>

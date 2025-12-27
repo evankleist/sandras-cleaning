@@ -1,6 +1,6 @@
 {
-  "question": "How much do your services cost?",
-  "answer": "Pricing varies based on property size, location, and services needed. Our cleaning services start at $150 per turnover, and management fees are a percentage of booking revenue. We'll provide a custom quote after understanding your specific needs during our free consultation.",
+  "question": "How much does cleaning cost?",
+  "answer": "Pricing depends on the size of your home and the type of cleaning needed. I provide free quotes after understanding your specific needs. Regular cleaning clients enjoy discounted rates.",
   "category": "pricing",
-  "order": 1
+  "order": 3
 }
