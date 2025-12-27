@@ -1,0 +1,19 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Netlify Identity - enables login for CMS
+[identity]
+  external_providers = ["google"]
+
+# Git Gateway - allows CMS to commit to repo
+[identity.git_gateway]
+  enabled = true
+
+[[redirects]]
+  from = "/*"
+  to = "/404"
+  status = 404

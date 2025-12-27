@@ -1,0 +1,11 @@
+{
+  "email": "hello@promiseproperty.com",
+  "phone": "(206) 555-0123",
+  "address": "",
+  "serviceAreas": [
+    "Seattle",
+    "Bainbridge Island",
+    "Kitsap County"
+  ],
+  "calendlyUrl": "https://calendly.com/promise-property/consultation"
+}

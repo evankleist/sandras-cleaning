@@ -1,0 +1,83 @@
+# For local development, run: npx decap-server
+local_backend: true
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Media files will be stored in the repo
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Editorial workflow for draft/review/publish
+publish_mode: editorial_workflow
+
+collections:
+  # Testimonials
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "src/content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    fields:
+      - { label: "Client Name", name: "clientName", widget: "string" }
+      - { label: "Property Type/Location", name: "propertyType", widget: "string", required: false }
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Rating", name: "rating", widget: "number", min: 1, max: 5, default: 5, required: false }
+      - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false }
+      - { label: "Visible", name: "visible", widget: "boolean", default: true }
+
+  # FAQs
+  - name: "faqs"
+    label: "FAQs"
+    folder: "src/content/faqs"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    fields:
+      - { label: "Question", name: "question", widget: "string" }
+      - { label: "Answer", name: "answer", widget: "markdown" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["general", "cleaning", "management", "design", "consulting", "pricing"]
+        default: "general"
+      - { label: "Order", name: "order", widget: "number", default: 0 }
+
+  # Services
+  - name: "services"
+    label: "Services"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Short Description", name: "shortDescription", widget: "text" }
+      - { label: "Icon (emoji)", name: "icon", widget: "string", required: false }
+      - { label: "Order", name: "order", widget: "number", default: 0 }
+      - label: "Bullet Points"
+        name: "bulletPoints"
+        widget: "list"
+        required: false
+        field: { label: "Point", name: "point", widget: "string" }
+      - { label: "Pricing Note", name: "pricingNote", widget: "string", required: false }
+      - { label: "Full Description", name: "body", widget: "markdown" }
+
+  # Site Settings
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "contact"
+        label: "Contact Info"
+        file: "src/content/settings/contact.json"
+        fields:
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Address", name: "address", widget: "text", required: false }
+          - label: "Service Areas"
+            name: "serviceAreas"
+            widget: "list"
+            field: { label: "Area", name: "area", widget: "string" }
+          - { label: "Calendly URL", name: "calendlyUrl", widget: "string", hint: "Your Calendly scheduling link (e.g., https://calendly.com/your-name/consultation)" }
