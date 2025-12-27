@@ -33,7 +33,7 @@ const currentPath = Astro.url.pathname;
       <slot />
     </main>
     <Footer />
-    <!-- Redirect to admin after Netlify Identity login -->
+    <!-- Redirect to admin after Netlify Identity login/signup -->
     <script is:inline>
       if (window.netlifyIdentity) {
         window.netlifyIdentity.on("init", user => {
@@ -43,6 +43,15 @@ const currentPath = Astro.url.pathname;
             });
           }
         });
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+        // Handle confirmation token redirect
+        if (window.location.hash.includes("confirmation_token") ||
+            window.location.hash.includes("invite_token") ||
+            window.location.hash.includes("recovery_token")) {
+          window.netlifyIdentity.open();
+        }
       }
     </script>
   </body>
